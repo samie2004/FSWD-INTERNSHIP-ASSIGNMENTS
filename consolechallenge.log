@@ -1,0 +1,18 @@
+
+let a = parseFloat(prompt("Enter first number:"));
+let b = parseFloat(prompt("Enter second number:"));
+let op = prompt("Enter operation (+, -, *, /):");
+
+let result;
+
+switch(op) {
+    case "+": result = a + b; break;
+    case "-": result = a - b; break;
+    case "*": result = a * b; break;
+    case "/": result = b !== 0 ? a / b : "Error: Division by zero"; break;
+    default: result = "Invalid operator";
+}
+
+console.log("Result:", result);
+alert("Result: " + result);
+

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Responsive Hero Page</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .hero {
+            display: flex;
+            flex-wrap: wrap; 
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            min-height: 100vh;
+            background: linear-gradient(to right, #0077b6, #00b4d8);
+            color: white;
+            text-align: center;
+        }
+
+        .hero-text {
+            flex: 1 1 300px; 
+            padding: 20px;
+        }
+
+        .hero-text h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .hero-text a {
+            display: inline-block;
+            padding: 10px 20px;
+            background: white;
+            color: #0077b6;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .hero img {
+            flex: 1 1 250px; 
+            max-width: 250px; 
+            width: 100%;
+            border-radius: 10px;
+            margin: 20px;
+        }
+
+        /*  EXTRA SMALL SCREEN FIX */
+        @media (max-width: 600px) {
+            .hero-text h1 {
+                font-size: 24px;
+            }
+
+            .hero-text p {
+                font-size: 16px;
+            }
+
+            .hero img {
+                max-width: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<section class="hero">
+
+    <div class="hero-text">
+        <h1>Hello, I'm SYEDA SUMAIYA SAMREEN</h1>
+        <p>I am learning web development and building responsive websites.</p>
+        <a href="#about">Get Started</a>
+    </div>
+
+    <img src="c:\Users\Syed Hassan Raza\Downloads\WhatsApp Image 2026-01-24 at 10.58.36 PM.jpeg" alt="Hero Image">
+
+</section>
+
+<!-- Section to test button -->
+<h2 id="about" style="text-align:center; margin:50px;">
+    About section
+</h2>
+
+</body>
+</html>

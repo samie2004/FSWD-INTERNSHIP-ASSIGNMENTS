@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Manager</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: #fff;
+            margin-top: 50px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 0px 20px rgba(0,0,0,0.1);
+            width: 500px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        input[type="text"] {
+            width: calc(100% - 12px);
+            padding: 8px;
+            margin: 5px 0 15px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px 5px 15px 0;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        button:nth-child(3) { /* Class Average button */
+            background-color: #28a745;
+            color: #fff;
+        }
+
+        button:nth-child(2) { /* Show Students button */
+            background-color: #007bff;
+            color: #fff;
+        }
+
+        button:nth-child(1) { /* Add Student button */
+            background-color: #ffc107;
+            color: #fff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #e6f7ff;
+        }
+
+        #output p {
+            text-align: center;
+            font-style: italic;
+            color: #777;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Student Manager</h2>
+
+    <!-- Input Form -->
+    <label>Name: </label>
+    <input type="text" id="studentName" placeholder="Enter name">
+    <br>
+    <label>Marks (comma separated): </label>
+    <input type="text" id="studentMarks" placeholder="e.g. 80,90,75">
+    <br>
+    <button onclick="addStudent()">Add Student</button>
+    <button onclick="showStudents()">Show Students</button>
+    <button onclick="classAverage()">Class Average</button>
+
+    <!-- Display Area -->
+    <div id="output"></div>
+</div>
+
+<script>
+    // Array to store students
+    let students = [];
+
+    // Add a student
+    function addStudent() {
+        let name = document.getElementById("studentName").value.trim();
+        let marksInput = document.getElementById("studentMarks").value.trim();
+
+        if(name === "" || marksInput === "") {
+            alert("Please enter both name and marks.");
+            return;
+        }
+
+        // Convert marks to array of numbers
+        let marks = marksInput.split(",").map(m => parseFloat(m.trim()));
+
+        // Check for invalid numbers
+        if(marks.some(isNaN)) {
+            alert("Please enter valid numbers for marks.");
+            return;
+        }
+
+        // Create student object
+        let student = {
+            name: name,
+            marks: marks,
+            average: function() {
+                let sum = this.marks.reduce((acc, m) => acc + m, 0);
+                return (sum / this.marks.length).toFixed(2);
+            }
+        };
+
+        students.push(student);
+
+        // Clear inputs
+        document.getElementById("studentName").value = "";
+        document.getElementById("studentMarks").value = "";
+
+        alert(`${name} added successfully!`);
+    }
+
+    // Show all students
+    function showStudents() {
+        if(students.length === 0) {
+            document.getElementById("output").innerHTML = "<p>No students added yet.</p>";
+            return;
+        }
+
+        let html = "<table><tr><th>Name</th><th>Marks</th><th>Average</th></tr>";
+        students.forEach(s => {
+            html += `<tr><td>${s.name}</td><td>${s.marks.join(", ")}</td><td>${s.average()}</td></tr>`;
+        });
+        html += "</table>";
+
+        document.getElementById("output").innerHTML = html;
+    }
+
+    // Calculate class average
+    function classAverage() {
+        if(students.length === 0) {
+            alert("No students to calculate class average.");
+            return;
+        }
+
+        let totalAvg = students.reduce((acc, s) => acc + parseFloat(s.average()), 0);
+        let avg = (totalAvg / students.length).toFixed(2);
+
+        alert("Class Average: " + avg);
+    }
+</script>
+
+</body>
+</html>
